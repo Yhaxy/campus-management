@@ -25,6 +25,7 @@
 
 ## 文档
 
-- 需求分析与用户故事：见 Scrum 看板（GitHub Projects）
+- **Sprint 1 看板**（Product Backlog / Sprint Backlog / In Progress / Done）：https://github.com/users/Yhaxy/projects/4
+- 需求分析与用户故事：见 Sprint 看板 Product Backlog 列（含优先级与预计工作量）
 - 架构设计与 UI 设计稿：见 `docs/` 目录（待添加）
 - Sprint 回顾与各类报告：见 `docs/` 目录（待添加）
