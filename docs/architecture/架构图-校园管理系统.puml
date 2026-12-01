@@ -1,0 +1,67 @@
+@startuml
+skinparam componentStyle rectangle
+skinparam shadowing false
+skinparam dpi 150
+title 校园管理系统 组件架构图
+
+actor "学生 / 教师 / 管理员" as user
+
+package "表现层" {
+  [Web 前端\n(Vue 3 + Element Plus)] as web
+}
+
+package "接口层 (Spring MVC)" {
+  [JWT 认证过滤器] as auth
+  [UserController] as uc
+  [CourseController] as cc
+  [ScoreController] as sc
+  [ActivityController] as ac
+  [DormController] as dc
+  [NoticeController] as nc
+}
+
+package "业务层 (Service)" {
+  [UserService\n(RBAC 角色权限)] as us
+  [CourseService\n(选课/冲突/余量校验)] as cs
+  [ScoreService\n(绩点计算)] as ss
+  [ActivityService] as asv
+  [DormService] as ds
+  [NoticeService] as ns
+}
+
+package "数据访问层 (MyBatis-Plus)" {
+  [Mapper 接口] as mapper
+}
+
+database "MySQL" as db
+database "Redis\n(登录态/课程余量缓存)" as redis
+folder "附件存储" as files
+
+user --> web
+web --> auth
+auth --> uc
+auth --> cc
+auth --> sc
+auth --> ac
+auth --> dc
+auth --> nc
+
+uc --> us
+cc --> cs
+sc --> ss
+ac --> asv
+dc --> ds
+nc --> ns
+
+us --> mapper
+cs --> mapper
+ss --> mapper
+asv --> mapper
+ds --> mapper
+ns --> mapper
+
+mapper --> db
+cs --> redis
+auth --> redis
+ns --> files
+@enduml
