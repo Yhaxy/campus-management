@@ -1,0 +1,5 @@
+GROUP,PACKAGE,CLASS,INSTRUCTION_MISSED,INSTRUCTION_COVERED,BRANCH_MISSED,BRANCH_COVERED,LINE_MISSED,LINE_COVERED,COMPLEXITY_MISSED,COMPLEXITY_COVERED,METHOD_MISSED,METHOD_COVERED
+Campus Management System - Backend Core,com.campus.grade,GpaCalculator,0,216,1,47,0,53,1,30,0,7
+Campus Management System - Backend Core,com.campus.course,CourseEnrollmentService,2,220,3,31,0,47,3,24,0,10
+Campus Management System - Backend Core,com.campus.course,CourseEnrollmentService.EnrollmentResult,0,15,0,0,0,1,0,1,0,1
+Campus Management System - Backend Core,com.campus.course,CourseEnrollmentService.Course,0,72,0,8,0,18,0,13,0,9
