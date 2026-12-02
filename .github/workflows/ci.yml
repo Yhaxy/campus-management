@@ -48,3 +48,34 @@ jobs:
         with:
           name: executable-jar
           path: backend/target/*.jar
+
+  docker:
+    runs-on: ubuntu-latest
+    needs: build-and-test
+    permissions:
+      contents: read
+      packages: write
+
+    steps:
+      - name: Checkout source
+        uses: actions/checkout@v4
+
+      - name: Log in to GitHub Container Registry
+        uses: docker/login-action@v3
+        with:
+          registry: ghcr.io
+          username: ${{ github.actor }}
+          password: ${{ secrets.GITHUB_TOKEN }}
+
+      - name: Build Docker Image
+        run: docker build -t ghcr.io/${{ github.repository_owner }}/campus-management:latest ./backend
+
+      - name: Run Container Verification
+        run: |
+          echo "## Container Run Output" >> $GITHUB_STEP_SUMMARY
+          docker run --rm ghcr.io/${{ github.repository_owner }}/campus-management:latest | tee /tmp/campus-run.txt
+          cat /tmp/campus-run.txt >> $GITHUB_STEP_SUMMARY
+          grep -q "容器运行正常" /tmp/campus-run.txt
+
+      - name: Push Image to GHCR
+        run: docker push ghcr.io/${{ github.repository_owner }}/campus-management:latest
