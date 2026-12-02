@@ -1,0 +1,50 @@
+# Campus Management System CI (Chapter 7 course project)
+# Student ID: 242210709111
+name: Campus CI
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+jobs:
+  build-and-test:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout source
+        uses: actions/checkout@v4
+
+      - name: Set up JDK 17
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+          cache: maven
+
+      - name: Maven Build
+        run: mvn -f backend/pom.xml clean package
+
+      - name: Run Unit Tests with JaCoCo
+        run: mvn -f backend/pom.xml test
+
+      - name: Generate JaCoCo Badge Summary
+        if: always()
+        run: |
+          echo "## JaCoCo Coverage Report" >> $GITHUB_STEP_SUMMARY
+          echo "Coverage report generated at backend/target/site/jacoco/index.html" >> $GITHUB_STEP_SUMMARY
+
+      - name: Upload Test Results and Coverage
+        uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: test-and-coverage
+          path: |
+            backend/target/surefire-reports/TEST-*.xml
+            backend/target/site/jacoco/**
+
+      - name: Upload Executable Jar
+        uses: actions/upload-artifact@v4
+        with:
+          name: executable-jar
+          path: backend/target/*.jar
