@@ -68,14 +68,14 @@ jobs:
           password: ${{ secrets.GITHUB_TOKEN }}
 
       - name: Build Docker Image
-        run: docker build -t ghcr.io/${{ github.repository_owner }}/campus-management:latest ./backend
+        run: docker build -t ghcr.io/yhaxy/campus-management:latest ./backend
 
       - name: Run Container Verification
         run: |
           echo "## Container Run Output" >> $GITHUB_STEP_SUMMARY
-          docker run --rm ghcr.io/${{ github.repository_owner }}/campus-management:latest | tee /tmp/campus-run.txt
+          docker run --rm ghcr.io/yhaxy/campus-management:latest | tee /tmp/campus-run.txt
           cat /tmp/campus-run.txt >> $GITHUB_STEP_SUMMARY
           grep -q "容器运行正常" /tmp/campus-run.txt
 
       - name: Push Image to GHCR
-        run: docker push ghcr.io/${{ github.repository_owner }}/campus-management:latest
+        run: docker push ghcr.io/yhaxy/campus-management:latest
