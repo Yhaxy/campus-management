@@ -71,6 +71,15 @@ public class CourseEnrollmentService {
     private final List<Course> courses = new ArrayList<>();
 
     /**
+     * 查询全部课程列表（按创建顺序返回）。
+     *
+     * @return 课程列表的快照
+     */
+    public List<Course> getCourses() {
+        return List.copyOf(courses);
+    }
+
+    /**
      * 新增一门课程。
      *
      * @param courseId 课程编号

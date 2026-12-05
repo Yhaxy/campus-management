@@ -12,6 +12,11 @@ import java.util.List;
 public class Main {
 
     public static void main(String[] args) {
+        // -i / --interactive 进入交互式命令行；默认输出 GPA 演示报告（CI 冒烟验证依赖此输出）
+        if (args.length > 0 && (args[0].equals("-i") || args[0].equals("--interactive"))) {
+            CampusCli.main(args);
+            return;
+        }
         GpaCalculator calculator = new GpaCalculator();
 
         List<String> courses = Arrays.asList("软件工程导论", "数据结构", "操作系统", "大学英语");

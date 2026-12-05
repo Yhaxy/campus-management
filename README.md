@@ -30,3 +30,24 @@
 - 架构设计与 UI 设计稿：见 `docs/` 目录
 - Sprint 回顾与各类报告：见 `docs/` 目录
 - **自动化测试**：`backend/`（JUnit 5 单元测试 32 个，JaCoCo 覆盖率 99% 指令 / 95% 分支；`mvn test` 运行并生成 `target/site/jacoco/index.html`）
+
+## 运行与演示
+
+**方式一：交互式命令行（推荐演示用）**
+
+```bash
+# 本机
+cd backend
+mvn -q package -DskipTests
+java -jar target/campus-management-backend-1.0.0-SNAPSHOT.jar -i
+```
+
+启动后输入学号登录，进入主菜单：`1 选课 / 2 退课 / 3 课程列表 / 4 选课名单 / 5 录入成绩算 GPA / 6 登录信息 / 0 退出`。预置 4 门课程（容量较小，可演示「人数已满」「重复选课」等校验分支）。
+
+**方式二：Docker（默认演示模式，输出 GPA 报告后退出，供 CI 冒烟验证）**
+
+```bash
+docker run --rm ghcr.io/yhaxy/campus-management:latest
+```
+
+`-i` 参数与 Docker 交互：`docker run -it --rm ghcr.io/yhaxy/campus-management:latest -i`
